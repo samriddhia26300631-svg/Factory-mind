@@ -1,0 +1,1 @@
+"""FactoryMind simulation-only backend."""
