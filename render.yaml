@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: factorymind-api
+    runtime: docker
+    rootDir: apps/api
+    plan: starter
+    healthCheckPath: /api/v1/health/db
+    disk:
+      name: factorymind-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////data/factorymind.sqlite3
+      - key: RUNNER_ENABLED
+        value: "true"
+      - key: AI_AUTO_INVESTIGATE
+        value: "true"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
